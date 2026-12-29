@@ -1,0 +1,21 @@
+[module]
+name = "net-mapper"
+display_name = "Network Topology"
+description = "Maps the local network passively from OS kernel tables (ARP, routes, DNS cache, and active TCP sessions), tracks new hosts and MAC anomalies per network profile, and supports optional active name resolution, single-host port checks, CSV/JSON export, and PDF reports."
+version = "0.2.0"
+language = "native"
+entry = "net_mapper"
+abi = "native"
+authors = ["Limen"]
+tags = ["limen", "network", "inventory", "topology", "forensics", "local"]
+
+[provides]
+capabilities = ["network.map"]
+
+[optional.capabilities]
+"report.build" = ">=0.1"
+
+[permissions]
+subprocess = true
+network = ["local-subnet"]
+filesystem = ["<user-selected>"]
